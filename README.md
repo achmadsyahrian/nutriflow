@@ -1,56 +1,107 @@
-# Welcome to your Expo app 👋
+# NutriFlow 🌿
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+[![Expo](https://img.shields.io/badge/Expo-000000?style=flat&logo=expo&logoColor=white)](https://expo.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Get started
+**NutriFlow** adalah aplikasi pencatat kalori dan nutrisi harian yang berfokus pada privasi pengguna (*offline-first*). Aplikasi ini dibangun menggunakan **React Native** dan **Expo SDK 55**, menawarkan antarmuka modern yang dinamis serta performa yang cepat karena seluruh data disimpan langsung secara lokal di memori HP Anda.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 📸 Pratinjau Aplikasi (Previews)
 
-2. Start the app
+*Catatan: Buat folder bernama `previews` di root repositori Anda dan letakkan screenshot aplikasi dengan nama berkas di bawah ini.*
 
-   ```bash
-   npx expo start
-   ```
+| Home Screen (Light) | All Meals List | Settings (Midnight Blue) | Custom Stepper Modal |
+| :---: | :---: | :---: | :---: |
+| ![Home Screen](./previews/home_light.png) | ![All Meals](./previews/all_meals.png) | ![Settings](./previews/settings_dark.png) | ![Time Picker Modal](./previews/time_picker.png) |
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## ✨ Fitur Utama
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Dasbor Kalori & Makro Nutrisi (MacroGrid)**: Grafik lingkaran persentase dan bar progres instan untuk memantau asupan Kalori harian beserta rasio Protein, Karbohidrat, dan Lemak.
+- **Navigasi Tanggal Riwayat (Date-based Selector)**: Penjelajah riwayat harian interaktif (`< Hari ini >`) untuk melihat kembali apa saja yang Anda makan di hari-hari sebelumnya secara *timezone-safe*.
+- **Grafik Mingguan Kustom (Weekly Calorie Chart)**: Visualisasi tren asupan kalori 7 hari terakhir yang dibuat kustom dengan visual penanda target harian 2000 kcal.
+- **Sistem Tema Dinamis Global (Theme Engine)**: Kustomisasi tema warna antarmuka aplikasi. Pilih antara tema segar **Veggie Green**, tema gelap **Midnight Blue**, atau tema hangat **Sunset Orange**. Pilihan tema akan tersimpan otomatis.
+- **Custom Global Alert Modal**: Sistem dialog konfirmasi kustom yang seragam, konsisten, dan berestetika premium di seluruh sistem operasi iOS maupun Android.
+- **Jadwal Pengingat Fleksibel (Meal Reminders)**: Pengingat notifikasi push lokal harian yang dapat diatur jam dan menitnya secara interaktif menggunakan stepper modal kustom.
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## 🛠️ Stack Teknologi
 
-```bash
-npm run reset-project
+- **Core**: React Native, React 19, TypeScript
+- **Framework & Routing**: Expo SDK 55, Expo Router (File-based routing)
+- **Local Persistence**: AsyncStorage (Penyimpanan data log makanan dan konfigurasi tema/pengingat secara lokal)
+- **Push Notifications**: Expo Notifications (Menjadwalkan push alarm lokal harian di sistem OS)
+- **Haptic Feedback**: Expo Haptics (Memberikan getaran halus saat menekan tombol atau mengubah tema)
+- **Design System**: Vanilla React Native Stylesheets dinamis didukung oleh Context Provider
+
+---
+
+## 📁 Struktur Folder Proyek
+
+```text
+nutriflow/
+├── src/
+│   ├── app/                # Halaman navigasi utama & tab screens (Expo Router)
+│   │   ├── (tabs)/
+│   │   │   ├── index.tsx   # Dashboard / Home Screen
+│   │   │   ├── add-meal.tsx# Form Pencatat Makanan
+│   │   │   ├── meals.tsx   # Riwayat Semua Makanan
+│   │   │   └── settings.tsx# Pengaturan Tema & Pengingat
+│   │   └── _layout.tsx     # Konfigurasi Providers (Theme & Alert)
+│   ├── components/         # Komponen UI independen (WeeklyChart, TimePickerModal, dll)
+│   ├── context/            # Global state context (ThemeContext, AlertContext)
+│   ├── hooks/              # Custom hooks untuk memisahkan logika UI (useSettings, useAddMeal)
+│   ├── storage/            # Modul helper interaksi data lokal di AsyncStorage
+│   └── utils/              # Fungsi helper push notification lokal
+├── package.json
+└── eas.json                # Konfigurasi build sistem APK/AAB di Expo Cloud
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-### Other setup steps
+## 🚀 Memulai Pengembangan Lokal
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Ikuti langkah berikut untuk menjalankan project ini di komputer Anda:
 
-## Learn more
+### 1. Klon Repositori
+```bash
+git clone https://github.com/USERNAME-ANDA/nutriflow.git
+cd nutriflow
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 2. Instal Dependensi
+```bash
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 3. Jalankan Server Dev Expo
+```bash
+npx expo start
+# atau
+npm start
+```
+Scan QR Code yang muncul di terminal menggunakan aplikasi **Expo Go** di HP Android atau kamera iPhone Anda.
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 📦 Mengkompilasi Menjadi File APK (Android)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Proyek ini telah dikonfigurasi menggunakan **EAS Build** untuk memproduksi file mentah instalasi APK.
+
+1. Pastikan Anda memiliki akun di [expo.dev](https://expo.dev) dan sudah login via CLI (`eas login`).
+2. Jalankan perintah kompilasi preview:
+   ```bash
+   eas build --platform android --profile preview
+   ```
+3. Tunggu hingga proses antrean kompilasi cloud selesai. Unduh file `.apk` melalui QR Code atau tautan unduhan yang diberikan di akhir proses terminal.
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dilisensikan di bawah Lisensi MIT. Lihat file [LICENSE](LICENSE) untuk informasi lebih lanjut.
