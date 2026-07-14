@@ -45,3 +45,9 @@ app-example
 # Ignore all markdown files except README.md
 *.md
 !README.md
+
+# Claude & Agent caches
+.claude/
+.agents/
+AGENTS.md
+CLAUDE.md
