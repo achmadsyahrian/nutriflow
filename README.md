@@ -15,8 +15,6 @@ Anda dapat langsung mengunduh dan menginstal berkas APK aplikasi NutriFlow di pe
 
 ## 📸 Pratinjau Aplikasi (Previews)
 
-*Catatan: Buat folder bernama `previews` di root repositori Anda dan letakkan screenshot aplikasi dengan nama berkas di bawah ini.*
-
 | Home Screen (Light) | All Meals List | Settings (Midnight Blue) | Custom Stepper Modal |
 | :---: | :---: | :---: | :---: |
 | ![Home Screen](./previews/home_light.png) | ![All Meals](./previews/all_meals.png) | ![Settings](./previews/settings_dark.png) | ![Time Picker Modal](./previews/time_picker.png) |
