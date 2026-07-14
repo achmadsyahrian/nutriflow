@@ -7,6 +7,10 @@
 
 **NutriFlow** adalah aplikasi pencatat kalori dan nutrisi harian yang berfokus pada privasi pengguna (*offline-first*). Aplikasi ini dibangun menggunakan **React Native** dan **Expo SDK 55**, menawarkan antarmuka modern yang dinamis serta performa yang cepat karena seluruh data disimpan langsung secara lokal di memori HP Anda.
 
+## 📥 Download & Instalasi Cepat
+Anda dapat langsung mengunduh dan menginstal berkas APK aplikasi NutriFlow di perangkat Android Anda:
+👉 **[Unduh APK Android (via Expo EAS Build)](https://expo.dev/accounts/achmadsyahrians-team/projects/nutriflow/builds/3b21b6a1-edd8-4e25-b32f-5eaad74f0ce4)**
+
 ---
 
 ## 📸 Pratinjau Aplikasi (Previews)
